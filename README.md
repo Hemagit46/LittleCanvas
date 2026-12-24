@@ -78,12 +78,12 @@ Feed reads are unpaginated, comments and likes embedded and rate limits process-
 
 ### Data Persistence
 
-![Data Persistence](screenshots/08_Data_Persistence.png)
+![Data Persistence](./screenshots/07_Data_Persistence.png)
 
 ### Backend Deployment
 
-![Render Backend](screenshots/09_Render_Backend.png)
+![Backend Deployment](./screenshots/08_Render_Backend.png)
 
 ### Frontend Deployment
 
-![Vercel Deployment](screenshots/10_Vercel_Deployment.png)
+![Frontend Deployment](./screenshots/09_Vercel_Deployment.png)
