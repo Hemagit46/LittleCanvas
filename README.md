@@ -44,7 +44,7 @@ Feed reads are unpaginated, comments and likes embedded and rate limits process-
 
 ## 🚀 Live Demo
 
-**Live Website:** https://littlecanvas-depolyment-qw6nmo3si-hemagit46.vercel.app
+**Live Website:** https://littlecanvas-depolyment.vercel.app/
 
 **Backend:** https://littlecanvas-y33z.onrender.com
 
