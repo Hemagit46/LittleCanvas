@@ -1,4 +1,4 @@
-import 'dotenv/config'
+﻿import 'dotenv/config'
 import express from 'express'
 import mongoose from 'mongoose'
 import jwt from 'jsonwebtoken'
@@ -33,18 +33,27 @@ const origin=CLIENT_ORIGIN||(!production&&'http://localhost:5173')
 if(!origin||!/^https?:\/\//.test(origin)||new URL(origin).origin!==origin||(production&&!origin.startsWith('https://')))throw Error('Set CLIENT_ORIGIN to the exact frontend origin')
 const oid=value=>typeof value==='string'&&/^[a-f0-9]{24}$/i.test(value)
 if(process.env.RENDER) app.set('trust proxy',1)
-app.use(helmet(),(req,res,next)=>{
+app.use(helmet())
+app.use(cors({
+ origin,
+ methods:['GET','POST','PUT','PATCH','DELETE','OPTIONS'],
+ allowedHeaders:['Content-Type','Authorization'],
+ optionsSuccessStatus:204
+}))
+app.use((req,res,next)=>{
  res.set('Cache-Control','private, no-store')
  if(req.headers.origin&&req.headers.origin!==origin)return res.status(403).json({error:'Origin denied'})
  next()
-},cors({origin,methods:['GET','POST'],allowedHeaders:['Content-Type','Authorization']}),rateLimit({limit:180,windowMs:60000,skip:req=>req.path==='/api/health'}),express.json({limit:'20kb'}))
+})
+app.use(rateLimit({limit:180,windowMs:60000,skip:req=>req.path==='/api/health'}))
+app.use(express.json({limit:'20kb'}))
 app.post(['/api/auth','/api/action'],(req,res,next)=>{
  check(req.body&&typeof req.body==='object'&&!Array.isArray(req.body),'Expected a JSON object')
  next()
 })
 function check(ok,message='Invalid request',status=400){if(!ok) throw Object.assign(Error(message),{status})}
 function str(value,max=60){
- check(typeof value==='string'&&value.trim()&&value.trim().length<=max,'Enter 1–'+max+' characters')
+ check(typeof value==='string'&&value.trim()&&value.trim().length<=max,'Enter 1â€“'+max+' characters')
  return value.trim()
 }
 function choice(value,list){check(list.includes(value),'Choose a valid option');return value}
