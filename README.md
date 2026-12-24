@@ -1,4 +1,5 @@
 ﻿# LittleCanvas
+
 Children Creative Art Showcase & Parent Community Portal
 
 ## Run locally
@@ -41,3 +42,48 @@ Uploads must be single-frame JPEG, PNG or WebP up to 5 MiB and 24 megapixels. Th
 
 Feed reads are unpaginated, comments and likes embedded and rate limits process-local. Plan capacity, backups, account recovery, email verification, privacy and consent procedures, retention and moderation coverage before handling real children's data.
 
+## 🚀 Live Demo
+
+**Live Website:** https://littlecanvas-depolyment-qw6nmo3si-hemagit46.vercel.app
+
+**Backend:** https://littlecanvas-y33z.onrender.com
+
+**GitHub Repository:** https://github.com/Hemagit46/LittleCanvas
+
+## 📸 Project Screenshots
+
+### Homepage
+
+![Homepage](screenshots/01_Homepage.png)
+
+### User Registration
+
+![Registration](screenshots/02_Registration.png)
+
+### User Login
+
+![Login](screenshots/03_Login.png)
+
+### Art Gallery
+
+![Art Gallery](screenshots/04_Art_Gallery.png)
+
+### Create Art Post
+
+![Create Art Post](screenshots/05_Create_Art_Post.png)
+
+### Submitted Artwork
+
+![Submitted Artwork](screenshots/06_Submitted_Art_Post.png)
+
+### Data Persistence
+
+![Data Persistence](screenshots/08_Data_Persistence.png)
+
+### Backend Deployment
+
+![Render Backend](screenshots/09_Render_Backend.png)
+
+### Frontend Deployment
+
+![Vercel Deployment](screenshots/10_Vercel_Deployment.png)
